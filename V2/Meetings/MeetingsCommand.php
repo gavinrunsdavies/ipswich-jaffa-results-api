@@ -35,6 +35,8 @@ class MeetingsCommand extends BaseCommand
 		}
 
 		$event = $this->dataAccess->getEvent($race->eventId);
+		$teams = array();
+		$results = array();
 
 		if ($race->meetingId > 0) {
 			$meeting = $this->dataAccess->getMeetingById($race->meetingId);
