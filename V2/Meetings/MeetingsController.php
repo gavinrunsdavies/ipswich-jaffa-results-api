@@ -99,7 +99,8 @@ class MeetingsController extends BaseController implements IRoute
 		));
 
 		register_rest_route($this->route, '/meetings/(?P<meetingId>[\d]+)/report', array(
-			'methods'             => \WP_REST_Server::READABLE,
+			'methods'             => \WP_REST_Server::CREATABLE,
+			'permission_callback' => array($this, 'isAuthorized'),
 			'callback'            => array($this, 'generateMeetingReport'),
 			'args'                => array(
 				'meetingId'           => array(
@@ -119,7 +120,7 @@ class MeetingsController extends BaseController implements IRoute
 					'validate_callback' => array($this, 'isValidId'),
 				),
 				'report'           => array(
-					'required'          => true,
+					'required'          => false,
 					'validate_callback' => array($this, 'validateMeetingReport')
 				),
 				'featuredImage'           => array(
