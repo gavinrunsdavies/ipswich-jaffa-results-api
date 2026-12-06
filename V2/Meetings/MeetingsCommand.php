@@ -190,19 +190,27 @@ class MeetingsCommand extends BaseCommand
 	public function saveMeetingReport(\WP_REST_Request $request)
 	{
 		$meetingId = (int) $request['meetingId'];
-		$report = trim($request['report'] ?? '');
-		$imageUrl = null;
+		$hasReport = $request->has_param('report');
+		$hasFeaturedImage = $request->has_param('featuredImage');
 
-		if (!empty($request['featuredImage'])) {
+		if (!$hasReport && !$hasFeaturedImage) {
+			return new \WP_Error(
+				'rest_invalid_param',
+				'Provide a report, a featured image, or both.',
+				array('status' => 400)
+			);
+		}
+
+		if ($hasReport) {
+			$report = trim($request['report']);
+			$response = $this->dataAccess->updateMeeting($meetingId, 'report', $report);
+			if (is_wp_error($response)) {
+				return $response;
+			}
+		}
+
+		if ($hasFeaturedImage) {
 			$imageUrl = trim($request['featuredImage']);
-		}
-
-		$response = $this->dataAccess->updateMeeting($meetingId, 'report', $report);
-		if (is_wp_error($response)) {
-			return $response;
-		}
-
-		if ($imageUrl !== null && $imageUrl !== '') {
 			$response = $this->dataAccess->updateMeeting($meetingId, 'featured_image_url', $imageUrl);
 			if (is_wp_error($response)) {
 				return $response;
