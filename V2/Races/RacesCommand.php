@@ -118,6 +118,7 @@ class RacesCommand extends BaseCommand
 		$ch = curl_init('https://api.openai.com/v1/chat/completions');
 
 		$instruction = $this->loadRaceReportInstruction();
+		$resultsJson = json_encode($raceResults);
 	
 		$requestBody = [
 		    'model' => 'gpt-4o-mini', // better than 3.5-turbo for summarization
