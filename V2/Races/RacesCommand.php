@@ -2,13 +2,15 @@
 
 namespace IpswichJAFFARunningClubAPI\V2\Races;
 
+require_once 'RacesDataAccess.php';
 require_once IPSWICH_JAFFA_API_PLUGIN_PATH . 'V2/BaseCommand.php';
 require_once IPSWICH_JAFFA_API_PLUGIN_PATH . 'V2/DailyCache.php';
+require_once IPSWICH_JAFFA_API_PLUGIN_PATH . 'V2/OpenAI/OpenAIClient.php';
 require_once IPSWICH_JAFFA_API_PLUGIN_PATH . 'V2/Results/ResultsCommand.php';
-require_once 'RacesDataAccess.php';
 
 use DateTime;
 use IpswichJAFFARunningClubAPI\V2\BaseCommand as BaseCommand;
+use IpswichJAFFARunningClubAPI\V2\OpenAI\OpenAIClient as OpenAIClient;
 use IpswichJAFFARunningClubAPI\V2\Results\ResultsCommand as ResultsCommand;
 
 class RacesCommand extends BaseCommand
@@ -21,6 +23,15 @@ class RacesCommand extends BaseCommand
 
 		$this->resultsCommand = new ResultsCommand($db);
 	}
+
+		private const SUMMARY_ALLOWED_TAGS = array(
+		'p'      => array(),
+		'ul'     => array(),
+		'li'     => array(),
+		'strong' => array(),
+		'em'     => array(),
+		'a'      => array('href' => array()),
+	);
 
 	public function saveRace($race)
 	{
@@ -104,77 +115,25 @@ class RacesCommand extends BaseCommand
 
 	private function getAIGeneratedSummary($raceResults)
 	{
-		$api_key = null;
-		if (defined('OPENAI_API_HISTORIC_RACE_RESULTS')) {
-			$api_key = OPENAI_API_HISTORIC_RACE_RESULTS;
-		} elseif (defined('OPEN_AI_API_SCERET__HISTORIC_RACE_RESULTS')) {
-			$api_key = OPEN_AI_API_SCERET__HISTORIC_RACE_RESULTS;
+		$instruction = OpenAIClient::loadInstruction(IPSWICH_JAFFA_API_PLUGIN_PATH . 'V2/Races/race-report-instruction.txt');
+		if (is_wp_error($instruction)) {
+			return $instruction;
 		}
 
-		if (empty($api_key)) {
-			return new \WP_Error('open_ai_api_error', 'OpenAI API key is not configured.', array('status' => 500));
+		$resultsJson = wp_json_encode($raceResults);
+		if ($resultsJson === false) {
+			return new \WP_Error('open_ai_api_error', 'Unable to encode the race results.', array('status' => 500));
 		}
 
-		$ch = curl_init('https://api.openai.com/v1/chat/completions');
-
-		$instruction = $this->loadRaceReportInstruction();
-		$resultsJson = json_encode($raceResults);
-	
-		$requestBody = [
-		    'model' => 'gpt-4o-mini', // better than 3.5-turbo for summarization
-		    'messages' => [
-		        [
-		            'role' => 'user',
-		            'content' => $instruction . "\n\nJSON data:\n" . $resultsJson
-		        ]
-		    ],
-		    'temperature' => 0.4,
-		];
-
-		curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-		curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($requestBody));
-		curl_setopt($ch, CURLOPT_HTTPHEADER, [
-			'Content-Type: application/json',
-			'Authorization: Bearer ' . $api_key
-		]);
-
-		$response = curl_exec($ch);
-		$httpcode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-		curl_close($ch);
-
-		if ($httpcode !== 200) {
-	        return new WP_Error('open_ai_api_error', 'OpenAI API request failed', ['response' => $response]);
-	    }
-
-	    $decoded = json_decode($response, true);
-	
-	    // Return just the assistant’s message (the useful part)
-	    if (isset($decoded['choices'][0]['message']['content'])) {
-	        return [
-	            'success' => true,
-	            'content' => $decoded['choices'][0]['message']['content']
-	        ];
-	    }
-	
-	    return [
-	        'success' => false,
-	        'error' => 'No response content found',
-	        'raw' => $decoded
-	    ];
-	}
-
-	private function loadRaceReportInstruction()
-	{
-		$instructionFile = IPSWICH_JAFFA_API_PLUGIN_PATH . 'V2/Races/race-report-instruction.txt';
-		if (file_exists($instructionFile)) {
-			$content = file_get_contents($instructionFile);
-			if ($content !== false) {
-				return trim($content);
-			}
+		$content = (new OpenAIClient())->complete($instruction, $resultsJson, array('temperature' => 0.3));
+		if (is_wp_error($content)) {
+			return $content;
 		}
 
-		return "Summarize the races in the provided JSON data as a short, engaging “On This Day” recap (5–10 lines) for Ipswich JAFFA Running Club, based in Ipswich, Suffolk (UK).\n\nInclude:\n  - A short opening line such as 'On this day in JAFFA history…' or similar.\n  - Then list each highlight as a compact <li> inside a <ul>, focusing on: top 3 finishers, non-empty info fields, and runners with isPercentageGradingBest or isPersonalBest = 1.\n\nContext & grouping:\n  - Group performances from the same eventName into a single <li>.\n  - If the same event appears in multiple years, include years in parentheses next to the event link.\n  - Note away performances outside East Anglia or overseas.\n\nOutput style:\n  - Each <li> should be compact, factual, and warm in tone.\n  - Convert runner names and event names into hyperlinks.\n  - Mention the race year (YYYY).\n  - Always include the runner’s time when non-zero.\n  - Sort items by significance (wins, medals, PBs, long-distance or international events first).\n\nWrap everything in a <ul> with <li> items only.\n\nAlways include a race time for every runner mentioned. Do not omit times, even for personal bests or awards.";
-
+		return array(
+			'success' => true,
+			'content' => OpenAIClient::sanitiseHtml($content, self::SUMMARY_ALLOWED_TAGS),
+		);
 	}
 
 	/**
@@ -217,6 +176,4 @@ class RacesCommand extends BaseCommand
 	
 	    return $base;
 	}
-
-
 }

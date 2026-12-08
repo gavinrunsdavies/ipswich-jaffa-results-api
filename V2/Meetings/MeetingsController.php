@@ -98,16 +98,16 @@ class MeetingsController extends BaseController implements IRoute
 			)
 		));
 
-		register_rest_route($this->route, '/meetings/(?P<meetingId>[\d]+)/report', array(
+		register_rest_route($this->route, '/meetings/(?P<meetingId>[\d]+)/report/generate', array(
 			'methods'             => \WP_REST_Server::CREATABLE,
 			'permission_callback' => array($this, 'isAuthorized'),
 			'callback'            => array($this, 'generateMeetingReport'),
 			'args'                => array(
-				'meetingId'           => array(
+				'meetingId' => array(
 					'required'          => true,
 					'validate_callback' => array($this, 'isValidId'),
-				)
-			)
+				),
+			),
 		));
 
 		register_rest_route($this->route, '/meetings/(?P<meetingId>[\d]+)/report', array(
@@ -181,6 +181,11 @@ class MeetingsController extends BaseController implements IRoute
 	{
 		return rest_ensure_response($this->command->generateMeetingReport($request['meetingId']));
 	}
+		
+	public function generateMeetingReport(\WP_REST_Request $request)
+	{
+		return rest_ensure_response($this->command->generateMeetingReport((int) $request['meetingId']));
+	}
 
 	public function isValidMeetingUpdateField(string $value, \WP_REST_Request $request, string $key)
 	{
@@ -205,6 +210,14 @@ class MeetingsController extends BaseController implements IRoute
 			);
 		}
 
+		if (mb_strlen($report) > 20000) {
+			return new \WP_Error(
+				'rest_invalid_param',
+				sprintf('%s is too long.', $key),
+				array('status' => 400)
+			);
+		}
+
 		return true;
 	}
 
@@ -214,10 +227,15 @@ class MeetingsController extends BaseController implements IRoute
 			return true;
 		}
 
-		if (!is_string($image) || filter_var($image, FILTER_VALIDATE_URL) === false) {
+		// FILTER_VALIDATE_URL alone accepts non-web schemes; only allow http(s).
+		$scheme = is_string($image) ? wp_parse_url($image, PHP_URL_SCHEME) : null;
+
+		if (!is_string($image)
+			|| filter_var($image, FILTER_VALIDATE_URL) === false
+			|| !in_array($scheme, array('http', 'https'), true)) {
 			return new \WP_Error(
 				'rest_invalid_param',
-				sprintf('%s must be a valid URL.', $key),
+				sprintf('%s must be a valid http(s) URL.', $key),
 				array('status' => 400)
 			);
 		}
