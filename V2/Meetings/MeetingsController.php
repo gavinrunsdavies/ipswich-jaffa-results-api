@@ -176,11 +176,6 @@ class MeetingsController extends BaseController implements IRoute
 	{
 		return rest_ensure_response($this->command->getMeetings($request['eventId']));
 	}
-	
-	public function generateMeetingReport(\WP_REST_Request $request)
-	{
-		return rest_ensure_response($this->command->generateMeetingReport($request['meetingId']));
-	}
 		
 	public function generateMeetingReport(\WP_REST_Request $request)
 	{
