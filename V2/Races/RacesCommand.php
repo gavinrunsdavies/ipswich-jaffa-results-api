@@ -24,7 +24,7 @@ class RacesCommand extends BaseCommand
 		$this->resultsCommand = new ResultsCommand($db);
 	}
 
-		private const SUMMARY_ALLOWED_TAGS = array(
+	private const SUMMARY_ALLOWED_TAGS = array(
 		'p'      => array(),
 		'ul'     => array(),
 		'li'     => array(),

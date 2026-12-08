@@ -102,7 +102,7 @@ If percentageGrading is above 80, the performance is noteworthy.
 
 If percentageGrading is above 84, the performance is exceptional.
 
-Describe these naturally, for example "an excellent age-graded performance" or "an exceptional age-graded run". Do NOT state the numerical percentage unless above 84%.
+Describe these naturally, for example "an excellent age-graded performance" or "an exceptional age-graded run". Only state the percentage for exceptional (above 84) performances.
 
 ## STANDARDS
 

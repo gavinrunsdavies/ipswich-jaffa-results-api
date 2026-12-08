@@ -202,14 +202,6 @@ class MeetingsController extends BaseController implements IRoute
 
 	public function validateMeetingReport($report, $request, string $key)
 	{
-		if (!is_string($report) || trim($report) === '') {
-			return new \WP_Error(
-				'rest_invalid_param',
-				sprintf('%s must be a non-empty string.', $key),
-				array('status' => 400)
-			);
-		}
-
 		if (mb_strlen($report) > 20000) {
 			return new \WP_Error(
 				'rest_invalid_param',
