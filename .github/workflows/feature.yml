@@ -31,9 +31,9 @@ jobs:
         uses: SamKirkland/FTP-Deploy-Action@4.3.0
         with:
           server: ftp.ipswichjaffa.org.uk
-          username: githubftp@test.ipswichjaffa.org.uk
+          username: github-ipswich-jaffa-results-api@test.ipswichjaffa.org.uk          
           password: ${{ secrets.FtpServerPassword }}
-          server-dir: public_html/wp-content/plugins/ipswich-jaffa-results-api/
+          server-dir: ./wp-content/plugins/ipswich-jaffa-results-api/
           dry-run: false
           exclude: |
             **/.git*
