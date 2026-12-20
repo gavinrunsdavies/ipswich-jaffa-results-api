@@ -42,6 +42,13 @@ class RunnerOfTheMonthCommand extends BaseCommand
 				$request['winners']['month'],
 				$request['winners']['year']
 			);
+		} elseif ($request['winners']['ladies'] > 0) {
+			$womensWinnerRessponse = $this->dataAccess->insertRunnerOfTheMonthWinners(
+				$request['winners']['ladies'],
+				self::LADIES_CATEGORY,
+				$request['winners']['month'],
+				$request['winners']['year']
+			);
 		}
 
 		if ($request['winners']['boys'] > 0) {
