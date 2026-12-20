@@ -59,9 +59,9 @@ class RacesCommand extends BaseCommand
 
 		if ($field == "distance_id") {
 			$results = $this->resultsCommand->getRaceResults($raceId);
-     
-        	for ($i = 0; $i < count($results); $i++) {
-           
+
+			for ($i = 0; $i < count($results); $i++) {
+
 				$this->resultsCommand->updateResult($results[$i]->id, 'result', $results[$i]->result);
 				// TODO - add error handling
 			}
@@ -81,23 +81,25 @@ class RacesCommand extends BaseCommand
 	}
 
 	public function getHistoricRaces(?string $date)
-	{		
-		 $data = getDailyCache('on-this-day-summary', function ($date) {
-        	$rawData = $this->getHistoricRacesData($date);
+	{
+		$data = getDailyCache(
+			'on-this-day-summary',
+			function ($date) {
+				$rawData = $this->getHistoricRacesData($date);
 
-			foreach ($rawData as &$row) {
-			    // use the performance field (string like "3573.000")
-			    $row->performance = $this->secondsToTimeString($row->performance ?? 0);
-			}		
+				foreach ($rawData as &$row) {
+					// use the performance field (string like "3573.000")
+					$row->performance = $this->secondsToTimeString($row->performance ?? 0);
+				}
 
-			$htmlSummary = $this->getAIGeneratedSummary($rawData);
+				$htmlSummary = $this->getAIGeneratedSummary($rawData);
 
-			return $htmlSummary;
-	    	},
+				return $htmlSummary;
+			},
 			$date
 		);
-		
-		return $data;		
+
+		return $data;
 	}
 
 	public function getHistoricRacesData(?string $date)
@@ -109,7 +111,7 @@ class RacesCommand extends BaseCommand
 		} elseif (count($results) > 20) {
 			$results = $this->dataAccess->getTopHistoricRaces($date);
 		}
-		
+
 		return $results;
 	}
 
