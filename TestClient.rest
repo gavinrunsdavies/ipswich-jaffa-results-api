@@ -1,5 +1,5 @@
-@Protocol = http
-@Host = test.ipswichjaffa.org.uk
+@Protocol = https
+@Host = www.ipswichjaffa.org.uk
 
 
 ### Get Runners
@@ -103,14 +103,119 @@ GET {{Protocol}}://{{Host}}/wp-json/ipswich-jaffa-api/v2/statistics/type/7
 GET {{Protocol}}://{{Host}}/wp-json/ipswich-jaffa-api/v2/volunteer-roles
 
 ### Save Volunteer Role
-POST {{Protocol}}://{{Host}}/wp-json/ipswich-jaffa-api/v2/volunteers
+POST {{Protocol}}://{{Host}}/wp-json/ipswich-jaffa-api/v2/volunteer-roles
 Authorization: Basic YWRtaW46Y2x1YmphZmZh
 Content-Type: application/json
 
 {
-  "volunteerAssignment": {
-    "raceId": 9191,
-    "runnerId": 3220,
-    "volunteerRoleId": 12
+  "volunteerRole": {
+    "role": "Pacer"
   }
+}
+
+### Get Volunteers
+GET {{Protocol}}://{{Host}}/wp-json/ipswich-jaffa-api/v2/volunteers/705
+
+### Delete Volunteer Assignment
+DELETE  {{Protocol}}://{{Host}}/wp-json/ipswich-jaffa-api/v2/volunteers/<meetingId>/<runnerId>
+Authorization: Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwczovL3d3dy5pcHN3aWNoamFmZmEub3JnLnVrIiwiaWF0IjoxNzk1MjY4NzAxLCJuYmYiOjE3OTUyNjg3MDEsImV4cCI6MTc5NTg3MzUwMSwiZGF0YSI6eyJ1c2VyIjp7ImlkIjoiMzExMDk3In19fQ.no2D0A8OkzDVsI5lPWqBdqCu30WSahgfSdk12gaaF9Q
+
+
+### Save Volunteer Assignment
+POST {{Protocol}}://{{Host}}/wp-json/ipswich-jaffa-api/v2/volunteers/bulk
+Authorization: Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwczovL3d3dy5pcHN3aWNoamFmZmEub3JnLnVrIiwiaWF0IjoxNzk1MjY4NzAxLCJuYmYiOjE3OTUyNjg3MDEsImV4cCI6MTc5NTg3MzUwMSwiZGF0YSI6eyJ1c2VyIjp7ImlkIjoiMzExMDk3In19fQ.no2D0A8OkzDVsI5lPWqBdqCu30WSahgfSdk12gaaF9Q
+Content-Type: application/json
+
+{
+  "volunteerAssignments": [
+    { "meetingId": 705, "runnerId": 3248, "volunteerRoleId": 1 },
+    { "meetingId": 705, "runnerId": 1264, "volunteerRoleId": 1 },
+    { "meetingId": 705, "runnerId": 2702, "volunteerRoleId": 1 },
+    { "meetingId": 705, "runnerId": 1236, "volunteerRoleId": 1 },
+    { "meetingId": 705, "runnerId": 2455, "volunteerRoleId": 1 },
+    { "meetingId": 705, "runnerId": 1433, "volunteerRoleId": 1 },
+    { "meetingId": 705, "runnerId": 123,  "volunteerRoleId": 1 },
+    { "meetingId": 705, "runnerId": 3200, "volunteerRoleId": 1 },
+    { "meetingId": 705, "runnerId": 309,  "volunteerRoleId": 1 },
+    { "meetingId": 705, "runnerId": 198,  "volunteerRoleId": 1 },
+    { "meetingId": 705, "runnerId": 3115, "volunteerRoleId": 1 },
+    { "meetingId": 705, "runnerId": 2859, "volunteerRoleId": 1 },
+    { "meetingId": 705, "runnerId": 2709, "volunteerRoleId": 1 },
+    { "meetingId": 705, "runnerId": 1137, "volunteerRoleId": 1 },
+    { "meetingId": 705, "runnerId": 2780, "volunteerRoleId": 1 },
+    { "meetingId": 705, "runnerId": 3268, "volunteerRoleId": 1 },
+    { "meetingId": 705, "runnerId": 2746, "volunteerRoleId": 1 },
+    { "meetingId": 705, "runnerId": 260,  "volunteerRoleId": 1 },
+    { "meetingId": 705, "runnerId": 1571, "volunteerRoleId": 1 },
+    { "meetingId": 705, "runnerId": 1883, "volunteerRoleId": 1 },
+    { "meetingId": 705, "runnerId": 2894, "volunteerRoleId": 1 },
+    { "meetingId": 705, "runnerId": 1666, "volunteerRoleId": 1 },
+    { "meetingId": 705, "runnerId": 2412, "volunteerRoleId": 1 },
+    { "meetingId": 705, "runnerId": 2772, "volunteerRoleId": 1 },
+    { "meetingId": 705, "runnerId": 2872, "volunteerRoleId": 1 },
+    { "meetingId": 705, "runnerId": 2424, "volunteerRoleId": 1 },
+    { "meetingId": 705, "runnerId": 139,  "volunteerRoleId": 1 },
+    { "meetingId": 705, "runnerId": 369,  "volunteerRoleId": 1 },
+    { "meetingId": 705, "runnerId": 269,  "volunteerRoleId": 1 },
+    { "meetingId": 705, "runnerId": 3189, "volunteerRoleId": 1 },
+    { "meetingId": 705, "runnerId": 2541, "volunteerRoleId": 1 },
+    { "meetingId": 705, "runnerId": 3104, "volunteerRoleId": 1 },
+    { "meetingId": 705, "runnerId": 243,  "volunteerRoleId": 1 },
+    { "meetingId": 705, "runnerId": 3020, "volunteerRoleId": 1 },
+    { "meetingId": 705, "runnerId": 2997, "volunteerRoleId": 1 },
+    { "meetingId": 705, "runnerId": 3220, "volunteerRoleId": 1 },
+    { "meetingId": 705, "runnerId": 1516, "volunteerRoleId": 1 },
+    { "meetingId": 705, "runnerId": 137,  "volunteerRoleId": 1 },
+    { "meetingId": 705, "runnerId": 2381, "volunteerRoleId": 1 },
+    { "meetingId": 705, "runnerId": 1614, "volunteerRoleId": 1 },
+    { "meetingId": 705, "runnerId": 1914, "volunteerRoleId": 1 },
+    { "meetingId": 705, "runnerId": 2321, "volunteerRoleId": 1 },
+    { "meetingId": 705, "runnerId": 1876, "volunteerRoleId": 1 },
+    { "meetingId": 705, "runnerId": 2895, "volunteerRoleId": 1 },
+    { "meetingId": 705, "runnerId": 2908, "volunteerRoleId": 1 },
+    { "meetingId": 705, "runnerId": 2776, "volunteerRoleId": 1 },
+    { "meetingId": 705, "runnerId": 3225, "volunteerRoleId": 1 },
+    { "meetingId": 705, "runnerId": 1875, "volunteerRoleId": 1 },
+    { "meetingId": 705, "runnerId": 2565, "volunteerRoleId": 1 },
+    { "meetingId": 705, "runnerId": 2800, "volunteerRoleId": 1 },
+    { "meetingId": 705, "runnerId": 3185, "volunteerRoleId": 1 },
+    { "meetingId": 705, "runnerId": 3002, "volunteerRoleId": 1 },
+    { "meetingId": 705, "runnerId": 3213, "volunteerRoleId": 1 },
+    { "meetingId": 705, "runnerId": 2832, "volunteerRoleId": 1 },
+    { "meetingId": 705, "runnerId": 1489, "volunteerRoleId": 1 },
+    { "meetingId": 705, "runnerId": 1867, "volunteerRoleId": 1 },
+    { "meetingId": 705, "runnerId": 2887, "volunteerRoleId": 1 },
+    { "meetingId": 705, "runnerId": 1549, "volunteerRoleId": 1 },
+    { "meetingId": 705, "runnerId": 1550, "volunteerRoleId": 1 },
+    { "meetingId": 705, "runnerId": 2674, "volunteerRoleId": 1 },
+    { "meetingId": 705, "runnerId": 197,  "volunteerRoleId": 1 },
+    { "meetingId": 705, "runnerId": 3038, "volunteerRoleId": 1 },
+    { "meetingId": 705, "runnerId": 444,  "volunteerRoleId": 1 },
+    { "meetingId": 705, "runnerId": 2386, "volunteerRoleId": 1 },
+    { "meetingId": 705, "runnerId": 3276, "volunteerRoleId": 1 },
+    { "meetingId": 705, "runnerId": 3237, "volunteerRoleId": 1 },
+    { "meetingId": 705, "runnerId": 1074, "volunteerRoleId": 1 },
+    { "meetingId": 705, "runnerId": 1933, "volunteerRoleId": 1 },
+    { "meetingId": 705, "runnerId": 5,    "volunteerRoleId": 1 },
+    { "meetingId": 705, "runnerId": 3168, "volunteerRoleId": 1 },
+    { "meetingId": 705, "runnerId": 3238, "volunteerRoleId": 1 },
+    { "meetingId": 705, "runnerId": 3272, "volunteerRoleId": 1 }
+  ]
+}
+
+### Meeting report generation
+POST {{Protocol}}://{{Host}}/wp-json/ipswich-jaffa-api/v2/meetings/690/report/generate
+Authorization: Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwczovL3d3dy5pcHN3aWNoamFmZmEub3JnLnVrIiwiaWF0IjoxNzk2NTg3MDc4LCJuYmYiOjE3OTY1ODcwNzgsImV4cCI6MTc5NzE5MTg3OCwiZGF0YSI6eyJ1c2VyIjp7ImlkIjoiMzExMDk3In19fQ.G0Hl91tXSwk0ZYRG6zvTxNKyMEIESPXIl_TQVx4Y-rk
+Content-Type: application/json
+
+{}
+
+### Save meeting report
+POST {{Protocol}}://{{Host}}/wp-json/ipswich-jaffa-api/v2/meetings/707/report
+Authorization: Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwczovL3d3dy5pcHN3aWNoamFmZmEub3JnLnVrIiwiaWF0IjoxNzk2NTg3MDc4LCJuYmYiOjE3OTY1ODcwNzgsImV4cCI6MTc5NzE5MTg3OCwiZGF0YSI6eyJ1c2VyIjp7ImlkIjoiMzExMDk3In19fQ.G0Hl91tXSwk0ZYRG6zvTxNKyMEIESPXIl_TQVx4Y-rk
+Content-Type: application/json
+
+{
+  "report": "<p>Landmark day in Jaffa history in Beccles. Robin Belsom on his 800th Jaffa race, the first to achieve that. Milestone for Alan Jackson too on his 500th (5th all time). With them Val Jennings (2nd behind Robin) on number 736</p>",
+  "featuredImage": "https://www.ipswichjaffa.org.uk/wordpress/wp-content/uploads/2026/12/Turkey10.jpg"
 }
